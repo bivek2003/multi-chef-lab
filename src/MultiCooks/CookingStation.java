@@ -32,9 +32,14 @@ public class CookingStation {
      * already occupied.
      */
     public boolean occupyStation(Chef chef) {
-        currentChef = chef;
-        open.set(true);
-        return open.get();
+        synchronized (this) {
+            if (currentChef != null) {
+                return false;
+            }
+            currentChef = chef;
+            open.set(true);
+            return open.get();
+        }
     }
 
     /**
@@ -42,8 +47,10 @@ public class CookingStation {
      * to null and do any additional cleanup for thread functionality.
      */
     public void releaseStation() {
-        open.set(false);
-        currentChef = null;
+        synchronized (this) {
+            currentChef = null;
+            open.set(false);
+        }
     }
 
     // DO NOT MODIFY ANY CODE BELOW THIS COMMENT!
