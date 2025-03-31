@@ -1,5 +1,7 @@
 package MultiCooks;
 
+import java.util.concurrent.atomic.AtomicBoolean;
+
 public class CookingStation {
     private final String name;
     private Chef currentChef = null;
@@ -11,9 +13,10 @@ public class CookingStation {
     // - modify the CookingStation constructor potentially initializing
     //      additional member variables
     // - modify the body of `occuptStation()` and `releaseStation()`
-
-    public CookingStation(String name) {
+    AtomicBoolean open;
+    public CookingStation(String name, AtomicBoolean open) {
         this.name = name;
+        this.open = open;
     }
 
     /**
@@ -30,7 +33,8 @@ public class CookingStation {
      */
     public boolean occupyStation(Chef chef) {
         currentChef = chef;
-        return true;
+        open.set(true);
+        return open.get();
     }
 
     /**
@@ -38,6 +42,7 @@ public class CookingStation {
      * to null and do any additional cleanup for thread functionality.
      */
     public void releaseStation() {
+        open.set(false);
         currentChef = null;
     }
 

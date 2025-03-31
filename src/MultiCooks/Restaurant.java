@@ -136,7 +136,7 @@ public class Restaurant {
         String stationName = cookingStationVars[1];
 
         for (int i = 0; i < numStations; i++) {
-            CookingStation newStation = new CookingStation(stationName);
+            CookingStation newStation = new CookingStation(stationName, new AtomicBoolean(false));
             cookingStations.add(newStation);
         }
 
